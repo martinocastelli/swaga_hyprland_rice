@@ -27,7 +27,8 @@ edit_pdf = [
 	{ run = "pdfslicer %s", orphan = true},
 ]
 browser = [
-	{ run = "zen-browser %s", orphan = true},
+	# { run = "zen-browser %s", orphan = true},
+	{ run = "librewolf %s", orphan = true},
 ]
 image = [
 	{ run = "feh %s", desc = "Reveal", orphan = true },

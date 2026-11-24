@@ -21,8 +21,8 @@ yay.opt.sudo_bin = "sudo"
 yay.opt.sudo_flags = ""
 yay.opt.rebuild = "no"
 yay.opt.answer_clean = ""
-yay.opt.answer_diff = ""
-yay.opt.answer_edit = ""
+yay.opt.answer_diff = "A"
+yay.opt.answer_edit = "A"
 
 yay.opt.request_split_n = 150
 yay.opt.completion_refresh_time = 7

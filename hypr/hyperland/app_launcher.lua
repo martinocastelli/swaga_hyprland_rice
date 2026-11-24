@@ -2,7 +2,8 @@ local terminal = "kitty"
 local launcher = "wofi --show drun"
 local fileManager = " kitty yazi"
 local editor = "eclipse"
-local browser = "zen-browser"
+-- local browser = "zen-browser"
+local browser = "librewolf"
 local activityManager = "kitty btop"
 local music = "spotify-launcher"
 local bluetooth = "kitty bluetui"
@@ -10,7 +11,7 @@ local wifi = "kitty impala"
 local wallpaper_changer = "kitty change_wallpaper "
 local disk_mounter = "kitty mmtui"
 local calculator = "kitty python -i -c 'from math import *'"
-local pass = "killall 'Proton Pass';proton-pass"
+local pass = "proton-pass"
 
 hl.bind("SUPER + return", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + ALT + return", hl.dsp.exec_cmd(terminal, {float = true, size = { 840, 500},center = true}))
@@ -28,7 +29,7 @@ hl.bind("SUPER + r", hl.dsp.exec_cmd("change_wallpaper -ri"))
 hl.bind("SUPER + ALT + r", hl.dsp.exec_cmd("change_wallpaper -ra"))
 hl.bind("SUPER + SHIFT + m", hl.dsp.exec_cmd(disk_mounter, {float = true, size = { 900, 450},center = true}))
 hl.bind("SUPER + c", hl.dsp.exec_cmd(calculator, {float = true, size = { 900, 450},center = true}))
-hl.bind("SUPER + SHIFT + p", hl.dsp.exec_cmd(pass, {float = true, center = true}))
+hl.bind("SUPER + SHIFT + p", hl.dsp.exec_cmd(pass))
 
 hl.bind("CTRL + ALT + r", hl.dsp.exec_cmd("~/.config/quickshell/reload_qs.sh"))
 

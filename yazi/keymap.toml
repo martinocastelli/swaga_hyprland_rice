@@ -83,7 +83,7 @@ keymap = [
 	{ on = "<C-s>",     run = "escape --search",             desc = "Cancel the ongoing search" },
 	{ on = "z",         run = "plugin fzf",                  desc = "Jump to a file/directory via fzf" },
 	{ on = "Z",         run = "plugin zoxide",               desc = "Jump to a directory via zoxide" },
-	{ on = "M",         run = "plugin mount",                 desc = "ciao"},
+	{ on = "M",         run = "plugin mount",                desc = "Open mmtui plugin"},
 
 	# Linemode
 	{ on = [ "m", "s" ], run = "linemode size",        desc = "Linemode: size" },
@@ -131,6 +131,8 @@ keymap = [
 	{ on = [ "g", "o" ],       run = "cd ~/Documents/OST_doc/sem_3",     desc = "Go ~/Documents/OST_doc/sem_3" },
 	{ on = [ "g", "<Space>" ], run = "cd --interactive",                 desc = "Jump interactively" },
 	{ on = [ "g", "f" ],       run = "follow",                           desc = "Follow hovered symlink" },
+	{ on = [ "g", "t" ],       run = "cd ~/.local/share/Trash/files",    desc = "Go Trash dir" },
+	{ on = [ "g", "m" ],       run = "cd /run/media",                    desc = "Go /run/media" },
 
 	# Tabs
 	{ on = "t", run = "tab_create --current", desc = "Create a new tab with CWD" },
@@ -160,6 +162,10 @@ keymap = [
 	
 	# trash
 	{ on = [ "g", "r" ], run = """
+		shell --block -- deleted="$(printf "\n" | trash-restore | head -n -1 | awk -v filter="^${PWD}/[^/]*$" '$4~filter {$2 = $3 = ""; print $0}')";
+		ids="$(echo "$deleted" | tac | fzf --multi | cut -d' ' -f1 | tr '\n' ',')"; ids="${ids%,}"; echo "$ids" | exec trash-restore >/dev/null"""
+		, desc = "restore files for local folder" },
+	{ on = [ "g", "R" ], run = """
 		shell --block -- deleted="$(printf "\n" | trash-restore | head -n -1 | awk -v filter="^${PWD}/[^/]*$" '$4~filter {$2 = $3 = ""; print $0}')";
 		ids="$(echo "$deleted" | tac | fzf --multi | cut -d' ' -f1 | tr '\n' ',')"; ids="${ids%,}"; echo "$ids" | exec trash-restore >/dev/null"""
 		, desc = "restore files for local folder" },
