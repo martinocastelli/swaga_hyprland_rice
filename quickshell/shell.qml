@@ -40,6 +40,7 @@ ShellRoot {
 	property string musicStatus: ""
 	property string currentLayout: "Tile"
 	property bool dropboxActive: false
+	property bool vpnActive: false
 	property string connectedNetwork: "disconnected"
 	property bool isConnectedToNetwork: false
 	property int batteryLevel: 0
@@ -48,18 +49,6 @@ ShellRoot {
 	// CPU tracking
 	property var lastCpuIdle: 0
 	property var lastCpuTotal: 0
-
-	// // Kernel version
-	// Process {
-	// 	id: kernelProc
-	// 	command: ["uname", "-r"]
-	// 	stdout: SplitParser {
-	// 		onRead: data => {
-	// 			if (data) kernelVersion = data.trim()
-	// 		}
-	// 	}
-	// 	Component.onCompleted: running = true
-	// }
 
 	// CPU usage
 	Process {
@@ -113,7 +102,6 @@ ShellRoot {
 	// Volume level (wpctl for PipeWire)
 	Process {
 		id: volProc1
-		// command: ["sh", "-c", "[ $(pactl -f json get-sink-mute @DEFAULT_SINK@ | jq '.mute') == \"true\" ] && echo '0 0' || pactl -f json get-sink-volume @DEFAULT_SINK@ | jq -r '.[\"volume\"].[].[\"value_percent\"]' | tr '\n' ' ' | tr -d %"]
 		command: ["sh", "-c", "pactl -f json get-sink-volume @DEFAULT_SINK@ | jq -r '.[\"volume\"].[].[\"value_percent\"]' | tr '\n' ' ' | tr -d %"]
 		stdout: SplitParser {
 			onRead: data => {
@@ -169,20 +157,6 @@ ShellRoot {
 		Component.onCompleted: running = true
 	}
 
-	// Active window title
-	// Process {
-	// 	id: windowProc
-	// 	command: ["sh", "-c", "hyprctl activewindow -j | jq -r '.title // empty'"]
-	// 	stdout: SplitParser {
-	// 		onRead: data => {
-	// 			if (data && data.trim()) {
-	// 				activeWindow = data.trim()
-	// 			}
-	// 		}
-	// 	}
-	// 	Component.onCompleted: running = true
-	// }
-
 	Process {
 		id: musicProc1
 		command: ["sh", "-c", "echo $(playerctl metadata title) - $(playerctl metadata artist)"]
@@ -229,6 +203,18 @@ ShellRoot {
 			onRead: data => {
 				if (data && data.trim()) {
 					dropboxActive = data.trim() == "1"
+				}
+			}
+		}
+		Component.onCompleted: running = true
+	}
+	Process {
+		id: vpnProc
+		command: ["sh", "-c", "protonvpn status | grep Status: | awk '{print $2}'"]
+		stdout: SplitParser {
+			onRead: data => {
+				if (data && data.trim()) {
+					vpnActive = data.trim() == "Connected"
 				}
 			}
 		}
@@ -287,6 +273,7 @@ ShellRoot {
 			cpuProc.running = true
 			memProc.running = true
 			dropboxProc.running = true
+			vpnProc.running = true
 			networkProc.running = true
 			batteryProc1.running = true
 			batteryProc2.running = true
@@ -462,13 +449,22 @@ ShellRoot {
 					Text {
 						visible: dropboxActive
 						text: ""
-						color: root.colGreen
+						color: root.colBlue
 						font.pixelSize: root.fontSize
 						font.family: root.fontFamily
 						font.bold: true
 						Layout.rightMargin: 8
 					}
 					Rectangle { visible: dropboxActive; Layout.preferredWidth: 1; Layout.preferredHeight: 16;Layout.alignment: Qt.AlignVCenter;Layout.leftMargin: 0;Layout.rightMargin: 8;color: root.colMuted}
+					Text {
+						text: "󰯄"
+						color: vpnActive?root.colGreen:root.colRed
+						font.pixelSize: root.fontSize
+						font.family: root.fontFamily
+						font.bold: true
+						Layout.rightMargin: 8
+					}
+					Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 16;Layout.alignment: Qt.AlignVCenter;Layout.leftMargin: 0;Layout.rightMargin: 8;color: root.colMuted}
 					Text {
 						text: "CPU: " + cpuUsage + "%"
 						color: root.colYellow
