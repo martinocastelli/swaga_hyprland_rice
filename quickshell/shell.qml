@@ -35,7 +35,6 @@ ShellRoot {
 	property bool volumeMuted: false
 	property bool bluetooth: false
 	property int brightLevel: 0
-	// property string activeWindow: "Window"
 	property string musicPlaying: ""
 	property string musicStatus: ""
 	property string currentLayout: "Tile"
@@ -210,11 +209,11 @@ ShellRoot {
 	}
 	Process {
 		id: vpnProc
-		command: ["sh", "-c", "protonvpn status | grep Status: | awk '{print $2}'"]
+		command: ["sh", "-c", "ip route get 1.1.1.1 2>/dev/null | grep -q 'dev proton0' && echo 1 || echo 0"]
 		stdout: SplitParser {
 			onRead: data => {
 				if (data && data.trim()) {
-					vpnActive = data.trim() == "Connected"
+					vpnActive = data.trim() == "1"
 				}
 			}
 		}
@@ -457,7 +456,7 @@ ShellRoot {
 					}
 					Rectangle { visible: dropboxActive; Layout.preferredWidth: 1; Layout.preferredHeight: 16;Layout.alignment: Qt.AlignVCenter;Layout.leftMargin: 0;Layout.rightMargin: 8;color: root.colMuted}
 					Text {
-						text: "󰯄"
+						text: "󰷖"
 						color: vpnActive?root.colGreen:root.colRed
 						font.pixelSize: root.fontSize
 						font.family: root.fontFamily
